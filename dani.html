@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Dani ❤️</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+font-family:Arial;
+display:flex;
+align-items:center;
+justify-content:center;
+background:url('dani.jpg') center/cover no-repeat;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+body::before{
+content:'';
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.45);
+}
+
+.card{
+position:relative;
+background:rgba(0,0,0,0.5);
+padding:40px;
+border-radius:20px;
+max-width:500px;
+}
+
+button{
+margin-top:20px;
+padding:15px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:white;
+color:#ff3f7a;
+font-weight:bold;
+}
+
+.gift{
+font-size:120px;
+cursor:pointer;
+}
+
+.hidden{
+display:none;
+}
+
+.petal{
+position:absolute;
+top:-20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+from{transform:translateY(-10vh)}
+to{transform:translateY(110vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+<source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<div id="page1" class="card">
+
+<h1>🌷 Feliz Dia das Mulheres 🌷</h1>
+
+<p>
+<strong>Dani, meu amor ❤️</strong>
+</p>
+
+<p>
+Hoje é o Dia das Mulheres, mas para mim você merece ser celebrada todos os dias.
+Você é forte, incrível e me inspira muito.
+Tenho muito orgulho de caminhar ao seu lado.
+</p>
+
+<button onclick="abrir()">Abrir seu presente 🎁</button>
+
+</div>
+
+
+<div id="page2" class="card hidden">
+
+<h1>🎁 Seu Presente</h1>
+
+<div class="gift" onclick="revelar()">🎁</div>
+
+<div id="presente" class="hidden">
+
+<p>
+💝 Dani, meu amor
+</p>
+
+<h2>
+Pode usar R$500,00
+</h2>
+
+<p>
+(Em suaves parcelas de 100 no máximo 😄)
+</p>
+
+<h1 style="font-size:60px;color:#ff4d88;margin-top:20px;">
+TE AMO ❤️
+</h1>
+
+</div>
+
+</div>
+
+
+<script>
+
+const musica = document.getElementById("musica");
+
+window.addEventListener("load", () => {
+
+musica.currentTime = 20;
+musica.play();
+
+});
+
+function abrir(){
+
+document.getElementById("page1").style.display="none"
+
+document.getElementById("page2").classList.remove("hidden")
+
+}
+
+function abrir(){
+
+document.getElementById("musica").play()
+
+document.getElementById("page1").style.display="none"
+
+document.getElementById("page2").classList.remove("hidden")
+
+}
+
+function revelar(){
+
+document.getElementById("presente").classList.remove("hidden")
+
+}
+
+function petal(){
+
+let p=document.createElement("div")
+
+p.className="petal"
+
+p.innerHTML="🌹"
+
+p.style.left=Math.random()*100+"vw"
+
+p.style.fontSize=(15+Math.random()*25)+"px"
+
+p.style.animationDuration=(6+Math.random()*6)+"s"
+
+document.body.appendChild(p)
+
+setTimeout(()=>p.remove(),10000)
+
+}
+
+setInterval(petal,400)
+
+</script>
+
+</body>
+</html>
